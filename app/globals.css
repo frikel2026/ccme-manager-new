@@ -1,8 +1,129 @@
 @import "tailwindcss";
 
+/* ─── CCME Executive Design System — Grand Cabinet ─── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ccme-primary: #0c1a2e;
+  --ccme-primary-light: #152a45;
+  --ccme-midnight: #060d18;
+  --ccme-accent: #b8956c;
+  --ccme-accent-muted: rgba(184, 149, 108, 0.12);
+  --ccme-accent-light: #d4b896;
+  --ccme-teal: #3d8b8b;
+  --ccme-electric: #4a7cff;
+  --ccme-surface: #f8f9fc;
+  --ccme-surface-elevated: #ffffff;
+  --ccme-border: rgba(12, 26, 46, 0.07);
+  --ccme-border-strong: rgba(12, 26, 46, 0.12);
+  --ccme-muted: #64748b;
+  --ccme-muted-light: #94a3b8;
+  --ccme-success: #10b981;
+  --ccme-warning: #f59e0b;
+  --ccme-danger: #ef4444;
+  --background: #f8f9fc;
+  --foreground: #0c1a2e;
+
+  /* Executive sidebar */
+  --sidebar-bg: #060d18;
+  --sidebar-bg-elevated: rgba(255, 255, 255, 0.03);
+  --sidebar-glass: rgba(255, 255, 255, 0.05);
+  --sidebar-border: rgba(255, 255, 255, 0.06);
+  --sidebar-border-hover: rgba(255, 255, 255, 0.12);
+  --sidebar-primary-light: #152a45;
+  --sidebar-accent: #b8956c;
+  --sidebar-accent-glow: rgba(184, 149, 108, 0.25);
+  --sidebar-teal: #3d8b8b;
+  --sidebar-text: #f1f5f9;
+  --sidebar-text-muted: rgba(241, 245, 249, 0.6);
+  --sidebar-text-dim: rgba(241, 245, 249, 0.35);
+  --sidebar-width: 260px;
+  --sidebar-width-collapsed: 68px;
+
+  /* Topbar */
+  --topbar-height: 60px;
+  --topbar-bg: rgba(255, 255, 255, 0.88);
+  --topbar-blur: 20px;
+
+  /* Content */
+  --content-max-width: 1440px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --shadow-executive: 0 1px 3px rgba(12, 26, 46, 0.04), 0 6px 24px rgba(12, 26, 46, 0.06);
+  --shadow-card: 0 0 0 1px var(--ccme-border), 0 2px 8px rgba(12, 26, 46, 0.03);
+  --shadow-card-hover: 0 0 0 1px rgba(12, 26, 46, 0.1), 0 8px 32px rgba(12, 26, 46, 0.08);
+  --shadow-button: 0 1px 2px rgba(12, 26, 46, 0.06), 0 1px 3px rgba(12, 26, 46, 0.1);
+
+  /* Billing module (dark-mode ready) */
+  --billing-bg: var(--ccme-surface);
+  --billing-card: var(--ccme-surface-elevated);
+  --billing-text: var(--ccme-primary);
+  --billing-text-muted: var(--ccme-muted);
+  --billing-border: var(--ccme-border);
+  --billing-navy: #0c1a2e;
+  --billing-navy-soft: #152a45;
+  --billing-gold: #b8956c;
+  --billing-gold-muted: rgba(184, 149, 108, 0.12);
+  --billing-chart-grid: rgba(12, 26, 46, 0.06);
+  --billing-hover: rgba(12, 26, 46, 0.03);
+  --billing-zebra: rgba(246, 248, 251, 0.8);
+  --billing-shadow-hover: 0 8px 32px rgba(12, 26, 46, 0.08);
+  --billing-shadow-sm: 0 1px 2px rgba(12, 26, 46, 0.04), 0 2px 8px rgba(12, 26, 46, 0.04);
+  --billing-shadow-md: 0 4px 6px rgba(12, 26, 46, 0.04), 0 12px 28px rgba(12, 26, 46, 0.07);
+  --billing-shadow-lg: 0 8px 16px rgba(12, 26, 46, 0.06), 0 24px 48px rgba(12, 26, 46, 0.1);
+  --billing-gradient-surface: linear-gradient(165deg, #ffffff 0%, #f8fafc 48%, #f1f5f9 100%);
+  --billing-gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.92) 100%);
+  --billing-gradient-accent: linear-gradient(135deg, rgba(12, 26, 46, 0.04) 0%, rgba(184, 149, 108, 0.08) 100%);
+  --billing-radius: 12px;
+  --billing-radius-lg: 16px;
+  --billing-transition: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Billing module utilities */
+.billing-surface {
+  background: var(--billing-gradient-surface);
+}
+.billing-card-elevated {
+  background: var(--billing-gradient-card);
+  border: 1px solid var(--billing-border);
+  border-radius: var(--billing-radius);
+  box-shadow: var(--billing-shadow-sm);
+  transition: box-shadow var(--billing-transition), transform var(--billing-transition), border-color var(--billing-transition);
+}
+.billing-card-elevated:hover {
+  box-shadow: var(--billing-shadow-md);
+}
+.billing-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--billing-shadow-hover);
+  border-color: rgba(12, 26, 46, 0.1);
+}
+.billing-accent-line {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--billing-navy) 0%, var(--billing-gold) 100%);
+}
+@keyframes billing-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.billing-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--billing-border) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    var(--billing-border) 100%
+  );
+  background-size: 200% 100%;
+  animation: billing-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Future dark mode hooks — inactive until .dark class enabled */
+    --billing-bg-dark: #0a0f18;
+    --billing-card-dark: #111827;
+  }
 }
 
 @theme inline {
@@ -12,15 +133,230 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* Focus ring — accessible and elegant */
+*:focus-visible {
+  outline: 2px solid var(--ccme-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Lightweight entry animations — replace framer-motion in static wrappers */
+@keyframes ccme-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ccme-fade-in-up {
+  animation: ccme-fade-in-up 0.28s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.ccme-fade-in-up-sm {
+  animation: ccme-fade-in-up 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccme-fade-in-up,
+  .ccme-fade-in-up-sm {
+    animation: none;
+  }
+}
+
+/* Executive scrollbar */
+.executive-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.executive-scroll::-webkit-scrollbar-thumb {
+  background: rgba(12, 26, 46, 0.12);
+  border-radius: 10px;
+}
+.executive-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(12, 26, 46, 0.2);
+}
+
+.sidebar-root nav::-webkit-scrollbar {
+  width: 3px;
+}
+.sidebar-root nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+/* Glass panels */
+.glass-panel {
+  background: var(--topbar-bg);
+  backdrop-filter: blur(var(--topbar-blur));
+  -webkit-backdrop-filter: blur(var(--topbar-blur));
+}
+
+.glass-sidebar-input {
+  background: var(--sidebar-glass);
+  border: 1px solid var(--sidebar-border);
+  backdrop-filter: blur(8px);
+}
+
+/* Executive typography utilities */
+.sidebar-root {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.text-executive-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sidebar-text-muted);
+}
+
+.text-executive-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ccme-primary);
+}
+
+/* Premium card transitions */
+.premium-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--ccme-border);
+  background: var(--ccme-surface-elevated);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.premium-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--ccme-border-strong);
+}
+
+/* Premium button base */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 38px;
+  padding: 0 1.25rem;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  background: var(--ccme-primary);
+  color: white;
+  box-shadow: var(--shadow-button);
+  transition: all 0.15s ease;
+}
+.btn-primary:hover {
+  background: var(--ccme-primary-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(12, 26, 46, 0.15);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 38px;
+  padding: 0 1.25rem;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  background: white;
+  color: var(--ccme-primary);
+  border: 1px solid var(--ccme-border-strong);
+  transition: all 0.15s ease;
+}
+.btn-secondary:hover {
+  background: var(--ccme-surface);
+  border-color: var(--ccme-primary);
+  box-shadow: var(--shadow-card);
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ccme-border-strong), transparent);
+  margin: 2rem 0;
+}
+
+/* ========================================
+   PRINT STYLES - Professional A4 Output
+   ======================================== */
+@media print {
+  /* Hide everything except the document */
+  body > *:not(#__next),
+  nav,
+  aside,
+  header:not(.billing-document header),
+  [data-sidebar],
+  .print\\:hidden {
+    display: none !important;
+  }
+
+  /* Reset page */
+  html, body {
+    width: 210mm;
+    margin: 0;
+    padding: 0;
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  /* Document container */
+  .billing-document {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .billing-document * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Prevent page breaks inside important elements */
+  .billing-document table {
+    page-break-inside: avoid;
+  }
+
+  .billing-document tr {
+    page-break-inside: avoid;
+  }
+
+  .billing-document footer {
+    page-break-inside: avoid;
+  }
+
+  /* Keep totals and signature together */
+  .billing-document footer,
+  .billing-document .totals-section {
+    page-break-before: avoid;
+  }
 }

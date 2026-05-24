@@ -1,0 +1,318 @@
+{
+  "templates": {
+    "PROCURATION_SPECIALE": {
+      "category": "Procurations & Mandats",
+      "type": "Procuration Spéciale",
+      "description": "Mandat spécial donné à une fiduciaire pour accomplir les formalités juridiques et fiscales",
+      "variables": {
+        "mandant": {
+          "nom": "{{MANDANT_NOM}}",
+          "prenom": "{{MANDANT_PRENOM}}",
+          "nationalite": "{{MANDANT_NATIONALITE}}",
+          "date_naissance": "{{MANDANT_DATE_NAISSANCE}}",
+          "cin": "{{MANDANT_CIN}}",
+          "adresse": "{{MANDANT_ADRESSE}}"
+        },
+        "fiduciaire": {
+          "denomination": "{{FIDUCIAIRE_NOM}}",
+          "statut_juridique": "{{FIDUCIAIRE_STATUT}}"
+        },
+        "societe": {
+          "nom": "{{SOCIETE_NOM}}",
+          "statut_juridique": "{{SOCIETE_STATUT}}"
+        }
+      },
+      "sections": [
+        "Identification du mandant",
+        "Habilitation à accomplir les formalités",
+        "Signature et dates"
+      ]
+    },
+    "CONTRAT_DOMICILIATION": {
+      "category": "Contrats commerciaux",
+      "type": "Contrat de Domiciliation",
+      "description": "Contrat de mise à disposition d'une adresse pour siège social",
+      "variables": {
+        "domiciliataire": {
+          "denomination": "{{DOMICILIATAIRE_NOM}}",
+          "ice": "{{DOMICILIATAIRE_ICE}}",
+          "rc": "{{DOMICILIATAIRE_RC}}",
+          "adresse": "{{DOMICILIATAIRE_ADRESSE}}",
+          "representant_nom": "{{DOMICILIATAIRE_REPR_NOM}}",
+          "representant_nationalite": "{{DOMICILIATAIRE_REPR_NATIONALITE}}",
+          "representant_cin": "{{DOMICILIATAIRE_REPR_CIN}}",
+          "representant_adresse": "{{DOMICILIATAIRE_REPR_ADRESSE}}"
+        },
+        "domicilie": {
+          "denomination": "{{DOMICILIE_NOM}}",
+          "ice": "{{DOMICILIE_ICE}}",
+          "adresse": "{{DOMICILIE_ADRESSE}}",
+          "representant_nom": "{{DOMICILIE_REPR_NOM}}",
+          "representant_nationalite": "{{DOMICILIE_REPR_NATIONALITE}}",
+          "representant_cin": "{{DOMICILIE_REPR_CIN}}",
+          "representant_adresse": "{{DOMICILIE_REPR_ADRESSE}}"
+        },
+        "contrat": {
+          "date_debut": "{{CONTRAT_DATE_DEBUT}}",
+          "date_fin": "{{CONTRAT_DATE_FIN}}",
+          "duree_mois": "{{CONTRAT_DUREE_MOIS}}",
+          "loyer_mensuel": "{{CONTRAT_LOYER_DH}}",
+          "devise": "DH",
+          "modalites_paiement": "{{CONTRAT_MODALITES_PAIEMENT}}"
+        }
+      },
+      "sections": [
+        "Identification des parties",
+        "Article 1: Objet",
+        "Article 2: Prestation",
+        "Article 3: Obligations",
+        "Article 4: Durée du contrat",
+        "Article 5: Prix du loyer",
+        "Compétences des tribunaux",
+        "Signatures"
+      ]
+    },
+    "CONTRAT_BAIL_COMMERCIAL": {
+      "category": "Contrats commerciaux",
+      "type": "Contrat de Bail à Usage Commercial",
+      "description": "Contrat de location d'un local à usage commercial",
+      "variables": {
+        "bailleur": {
+          "nom": "{{BAILLEUR_NOM}}",
+          "prenom": "{{BAILLEUR_PRENOM}}",
+          "nationalite": "{{BAILLEUR_NATIONALITE}}",
+          "date_naissance": "{{BAILLEUR_DATE_NAISSANCE}}",
+          "cin": "{{BAILLEUR_CIN}}",
+          "adresse": "{{BAILLEUR_ADRESSE}}"
+        },
+        "preneur": {
+          "denomination": "{{PRENEUR_NOM}}",
+          "statut_juridique": "{{PRENEUR_STATUT}}",
+          "capital": "{{PRENEUR_CAPITAL}}",
+          "adresse": "{{PRENEUR_ADRESSE}}",
+          "representant_nom": "{{PRENEUR_REPR_NOM}}",
+          "representant_nationalite": "{{PRENEUR_REPR_NATIONALITE}}",
+          "representant_cin": "{{PRENEUR_REPR_CIN}}",
+          "representant_adresse": "{{PRENEUR_REPR_ADRESSE}}"
+        },
+        "caution": {
+          "nom": "{{CAUTION_NOM}}",
+          "prenom": "{{CAUTION_PRENOM}}",
+          "nationalite": "{{CAUTION_NATIONALITE}}",
+          "date_naissance": "{{CAUTION_DATE_NAISSANCE}}",
+          "cin": "{{CAUTION_CIN}}",
+          "adresse": "{{CAUTION_ADRESSE}}"
+        },
+        "immeuble": {
+          "titre_foncier": "{{IMMEUBLE_TITRE_FONCIER}}",
+          "adresse": "{{IMMEUBLE_ADRESSE}}",
+          "designation_locale": "{{IMMEUBLE_DESIGNATION}}"
+        },
+        "activite": {
+          "type": "{{ACTIVITE_TYPE}}",
+          "designation": "{{ACTIVITE_DESIGNATION}}"
+        },
+        "loyer": {
+          "montant_mensuel": "{{LOYER_MONTANT}}",
+          "devise": "DH",
+          "tsc_pourcentage": "{{TSC_POURCENTAGE}}",
+          "tsc_montant": "{{TSC_MONTANT}}",
+          "montant_total": "{{LOYER_TOTAL}}",
+          "modalites_paiement": "{{LOYER_MODALITES}}"
+        },
+        "revision": {
+          "pourcentage": "{{REVISION_POURCENTAGE}}",
+          "periode_ans": "{{REVISION_PERIODE}}"
+        },
+        "duree": {
+          "nombre_ans": "{{DUREE_ANS}}",
+          "date_debut": "{{DUREE_DATE_DEBUT}}",
+          "date_fin": "{{DUREE_DATE_FIN}}"
+        },
+        "depot_garantie": {
+          "montant": "{{DEPOT_MONTANT}}",
+          "calcul": "{{DEPOT_CALCUL}}"
+        }
+      },
+      "sections": [
+        "Identification des parties",
+        "Article 1: Objet",
+        "Article 2: Désignation du local",
+        "Article 3: Activité commerciale",
+        "Article 4: Loyer",
+        "Article 5: Révision du loyer",
+        "Article 6: Durée et renouvellement",
+        "Article 7: Garanties",
+        "Article 7 Bis: Caution personnelle",
+        "Article 8: Entretien - travaux",
+        "Article 9: Restitution des locaux",
+        "Article 10: Sous-location, gérance libre, nantissement",
+        "Article 11: Conditions d'exploitation",
+        "Article 12: Gestion du lieu loué",
+        "Article 13: Visite des locaux",
+        "Article 14: Clause résolutoire",
+        "Article 15: Pénalités de retard",
+        "Dispositions finales",
+        "Signatures"
+      ]
+    },
+    "DEMANDE_INSCRIPTION_TP": {
+      "category": "Formulaires DGI",
+      "type": "Demande d'Attestation d'Inscription à la Taxe Professionnelle (AAC050B)",
+      "description": "Formulaire officiel DGI - Conservation mise en page DGI",
+      "status": "FORMULAIRE_OFFICIEL - NE PAS MODIFIER LA MISE EN PAGE",
+      "variables": {
+        "identification": {
+          "raison_sociale": "{{IDENTIFICATION_RAISON_SOCIALE}}",
+          "lieu_activite": "{{IDENTIFICATION_LIEU_ACTIVITE}}",
+          "domicile_fiscal": "{{IDENTIFICATION_DOMICILE_FISCAL}}",
+          "activite": "{{IDENTIFICATION_ACTIVITE}}",
+          "date_debut_activite": "{{IDENTIFICATION_DATE_DEBUT}}",
+          "rc_numero": "{{IDENTIFICATION_RC_NUMERO}}",
+          "rc_ville": "{{IDENTIFICATION_RC_VILLE}}",
+          "cni_numero": "{{IDENTIFICATION_CNI_NUMERO}}",
+          "tp_numero": "{{IDENTIFICATION_TP_NUMERO}}",
+          "ice": "{{IDENTIFICATION_ICE}}",
+          "telephone": "{{IDENTIFICATION_TELEPHONE}}",
+          "fax": "{{IDENTIFICATION_FAX}}",
+          "email": "{{IDENTIFICATION_EMAIL}}"
+        },
+        "objet_demande": {
+          "creation_personne": "{{OBJET_CREATION_PERSONNE}}",
+          "autre": "{{OBJET_AUTRE}}",
+          "precision": "{{OBJET_PRECISION}}"
+        }
+      },
+      "sections": [
+        "Cadre réservé à l'administration",
+        "Identification du demandeur",
+        "Objet de la demande",
+        "Pièces à joindre"
+      ],
+      "note": "Formulaire officiel AAC050B-16I de la DGI - Préserver la structure et la mise en page"
+    },
+    "DECLARATION_EXISTENCE": {
+      "category": "Formulaires DGI",
+      "type": "Déclaration d'Existence (ADM050)",
+      "description": "Formulaire officiel DGI pour déclaration d'existence - Conservation mise en page DGI",
+      "status": "FORMULAIRE_OFFICIEL - NE PAS MODIFIER LA MISE EN PAGE",
+      "variables": {
+        "contribuable": {
+          "raison_sociale": "{{CONTRIBUABLE_RAISON_SOCIALE}}",
+          "tp_numero": "{{CONTRIBUABLE_TP_NUMERO}}",
+          "tsc_numero": "{{CONTRIBUABLE_TSC_NUMERO}}",
+          "ice": "{{CONTRIBUABLE_ICE}}",
+          "cnss_numero": "{{CONTRIBUABLE_CNSS_NUMERO}}",
+          "rc_numero": "{{CONTRIBUABLE_RC_NUMERO}}",
+          "forme_juridique": "{{CONTRIBUABLE_FORME_JURIDIQUE}}",
+          "nationalite": "{{CONTRIBUABLE_NATIONALITE}}",
+          "adresse_siege_social": "{{CONTRIBUABLE_ADRESSE_SIEGE}}",
+          "ville": "{{CONTRIBUABLE_VILLE}}",
+          "activite_principale": "{{CONTRIBUABLE_ACTIVITE_PRINCIPALE}}",
+          "autres_activites": "{{CONTRIBUABLE_AUTRES_ACTIVITES}}",
+          "telephone": "{{CONTRIBUABLE_TELEPHONE}}",
+          "fax": "{{CONTRIBUABLE_FAX}}",
+          "email": "{{CONTRIBUABLE_EMAIL}}"
+        },
+        "regime_imposition": {
+          "is_regime": "{{IS_REGIME}}",
+          "tva_regime": "{{TVA_REGIME}}"
+        },
+        "dirigeants": {
+          "dirigeant1_nom": "{{DIRIGEANT1_NOM}}",
+          "dirigeant1_cin": "{{DIRIGEANT1_CIN}}",
+          "dirigeant1_if": "{{DIRIGEANT1_IF}}",
+          "dirigeant1_qualite": "{{DIRIGEANT1_QUALITE}}",
+          "dirigeant1_adresse": "{{DIRIGEANT1_ADRESSE}}"
+        }
+      },
+      "sections": [
+        "Identification du contribuable",
+        "Régime d'imposition",
+        "Principaux dirigeants",
+        "Personne physique ou morale résidente",
+        "Personne chargée de l'accomplissement des formalités",
+        "Succursales et établissements secondaires",
+        "Signature"
+      ],
+      "note": "Formulaire officiel ADM050B-16I de la DGI - Préserver la structure et la mise en page"
+    },
+    "DEMANDE_INSCRIPTION_ADHESION": {
+      "category": "Formulaires administratifs",
+      "type": "Demande d'Identification Fiscale et Code SIMPL-Adhésion",
+      "description": "Formulaire pour obtenir identifiant fiscal et code d'accès SIMPL",
+      "variables": {
+        "entreprise": {
+          "raison_sociale": "{{ENTREPRISE_RAISON_SOCIALE}}",
+          "activites": "{{ENTREPRISE_ACTIVITES}}"
+        },
+        "associes_gerants": {
+          "associe1_nom": "{{ASSOCIE1_NOM}}",
+          "associe1_nationalite": "{{ASSOCIE1_NATIONALITE}}",
+          "associe1_date_naissance": "{{ASSOCIE1_DATE_NAISSANCE}}",
+          "associe1_cin": "{{ASSOCIE1_CIN}}",
+          "associe1_adresse": "{{ASSOCIE1_ADRESSE}}"
+        },
+        "contact": {
+          "email": "{{CONTACT_EMAIL}}",
+          "telephone": "{{CONTACT_TELEPHONE}}"
+        }
+      },
+      "sections": [
+        "Identification de l'entreprise",
+        "Associés et gérants",
+        "Contact",
+        "Signature légalisée"
+      ]
+    },
+    "DEMANDE_INSCRIPTION_TP_COURRIER": {
+      "category": "Correspondances",
+      "type": "Demande d'Inscription aux Rôles de la Taxe Professionnelle (Courrier)",
+      "description": "Lettre de demande d'inscription aux rôles de la taxe professionnelle",
+      "variables": {
+        "entete": {
+          "lieu": "{{ENTETE_LIEU}}",
+          "date": "{{ENTETE_DATE}}"
+        },
+        "destinataire": {
+          "titre": "{{DESTINATAIRE_TITRE}}",
+          "fonction": "{{DESTINATAIRE_FONCTION}}",
+          "lieu": "{{DESTINATAIRE_LIEU}}"
+        },
+        "societe": {
+          "raison_sociale": "{{SOCIETE_RAISON_SOCIALE}}",
+          "enseigne": "{{SOCIETE_ENSEIGNE}}",
+          "forme_juridique": "{{SOCIETE_FORME_JURIDIQUE}}",
+          "activites": "{{SOCIETE_ACTIVITES}}",
+          "adresse": "{{SOCIETE_ADRESSE}}"
+        },
+        "signature": {
+          "qualite": "{{SIGNATURE_QUALITE}}"
+        }
+      },
+      "sections": [
+        "En-tête",
+        "Destinataire",
+        "Objet",
+        "Corps de la lettre",
+        "Informations de l'entreprise",
+        "Conclusion",
+        "Signature"
+      ]
+    }
+  },
+  "categories": {
+    "Procurations & Mandats": ["PROCURATION_SPECIALE"],
+    "Contrats commerciaux": ["CONTRAT_DOMICILIATION", "CONTRAT_BAIL_COMMERCIAL"],
+    "Formulaires DGI": ["DEMANDE_INSCRIPTION_TP", "DECLARATION_EXISTENCE"],
+    "Formulaires administratifs": ["DEMANDE_INSCRIPTION_ADHESION"],
+    "Correspondances": ["DEMANDE_INSCRIPTION_TP_COURRIER"]
+  },
+  "implementation_notes": {
+    "framework": "Next.js 15 + Supabase",
+    "storage": "Supabase JS client avec raw SQL migrations (pas de Prisma)",
+    "document_processing": "adm-zip pour manipulation .docx",
+    "variable_syntax": "Utiliser {{VARIABLE_NAME}} pour les variables",
+    "formulaires_dgi": "Conserver la mise en page officielle DGI - importants pour conformité administrative"
+  }
+}

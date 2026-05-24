@@ -12,6 +12,9 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
+/tmp-test-download.docx
 
 # next.js
 /.next/
@@ -39,3 +42,20 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local / temp
+.cursor/
+.migration-payload*.json
+.migration-tmp/
+.q.sql
+apply-args.json
+apply-migration-args.json
+mcp-call.json
+mcp-invoke.json
+migration-query.json
+tmp-creation-docx-test/
+files.zip
+chunk0.sql
+run-migration-*.sql
+*.backup
+*.bak2
