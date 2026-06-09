@@ -16,6 +16,7 @@ import { getUnreadNotificationCount } from "@/lib/erp/notifications";
 import { MobileSidebarTrigger } from "@/components/layout/sidebar/mobile-sidebar-trigger";
 import { useSidebarContext } from "@/components/layout/sidebar/sidebar-context";
 import { cn } from "@/lib/utils";
+import { useCopilot } from "@/components/ai/copilot-context";
 
 function usePageMeta(pathname: string) {
   return useMemo(() => {
@@ -41,11 +42,12 @@ function usePageMeta(pathname: string) {
 export function AdminTopbar() {
   const pathname = usePathname();
   const { setCommandOpen } = useSidebarContext();
+  const { toggle: toggleCopilot } = useCopilot();
   const { title, module } = usePageMeta(pathname);
   const unreadCount = getUnreadNotificationCount();
 
   return (
-    <header className="glass-panel sticky top-0 z-30 flex h-[var(--topbar-height)] shrink-0 items-center gap-4 border-b border-[var(--ccme-border)] px-5 lg:px-8">
+    <header className="glass-panel sticky top-0 z-30 flex h-[var(--topbar-height)] shrink-0 items-center gap-4 border-b border-[var(--ccme-border)] px-5 shadow-[0_1px_0_rgba(196,165,116,0.12)] lg:px-8">
       <MobileSidebarTrigger />
 
       {/* Left: breadcrumb + title */}
@@ -120,13 +122,15 @@ export function AdminTopbar() {
           <Calendar className="h-4 w-4" strokeWidth={1.5} />
         </Link>
 
-        <Link
-          href="/admin/hr/assistant"
+        <button
+          type="button"
+          onClick={toggleCopilot}
           className="hidden h-9 items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--ccme-border)] bg-white px-2.5 text-[11px] font-semibold text-[var(--ccme-primary)] transition-all hover:border-[var(--ccme-accent)]/30 hover:shadow-sm md:flex"
+          title="CCME Copilot"
         >
           <Bot className="h-3.5 w-3.5 text-[var(--ccme-teal)]" strokeWidth={1.5} />
-          <span className="hidden lg:inline">IA</span>
-        </Link>
+          <span className="hidden lg:inline">Copilot</span>
+        </button>
 
         <Link
           href="/admin/notifications"

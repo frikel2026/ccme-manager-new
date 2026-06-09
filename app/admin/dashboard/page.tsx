@@ -9,6 +9,7 @@ import {
   Calculator,
   Bell,
   AlertTriangle,
+  ShieldCheck,
 } from "lucide-react";
 import { PortalPage } from "@/components/templates/PortalPage";
 import { ErpPageHeader } from "@/components/erp";
@@ -43,7 +44,7 @@ export default async function Page() {
       trend: kpis.activeClientsTrend,
     },
     {
-      label: "Dossiers ouverts",
+      label: "Missions actives",
       value: kpis.openDossiers,
       icon: <Briefcase className="h-5 w-5" strokeWidth={1.5} />,
       trend: kpis.openDossiersTrend,
@@ -68,7 +69,7 @@ export default async function Page() {
   const modules = [
     { href: "/admin/facturation", label: "Facturation", icon: Receipt, desc: "Devis, factures, trésorerie" },
     { href: "/admin/obligations-formalites", label: "Conformité Maroc", icon: ClipboardList, desc: "Obligations & formalités" },
-    { href: "/admin/comptabilite", label: "Comptabilité", icon: Calculator, desc: "Dossiers & reporting" },
+    { href: "/admin/comptabilite", label: "Comptabilité", icon: Calculator, desc: "Demandes & reporting" },
     { href: "/admin/actes-juridiques", label: "Juridique", icon: Scale, desc: "Actes & formalités" },
     { href: "/admin/ged", label: "GED", icon: Briefcase, desc: "Documents & OCR" },
     { href: "/admin/hr", label: "RH", icon: Users, desc: "Timesheet & productivité" },
@@ -84,7 +85,7 @@ export default async function Page() {
   const quickLinks = [
     { href: "/admin/clients/crm", label: "CRM clients" },
     { href: "/admin/facturation/factures/nouveau", label: "Nouvelle facture" },
-    { href: "/admin/hr/assistant", label: "Assistant IA" },
+    { href: "/admin/assistant", label: "CCME Copilot" },
     { href: "/admin/permissions", label: "Permissions" },
   ];
 
@@ -92,7 +93,7 @@ export default async function Page() {
     <PortalPage title="Tableau de bord" hideHeader>
       <ErpPageHeader
         title="Tableau de bord exécutif"
-        description="Vue consolidée du cabinet — clients, dossiers, obligations, finance et équipe."
+        description="Vue consolidée du cabinet — clients, missions, obligations, finance et équipe."
         badge={{ label: source === "supabase" ? "Live" : "Hors ligne", tone: source === "supabase" ? "live" : "soon" }}
         actions={
           <Link
@@ -124,6 +125,42 @@ export default async function Page() {
           <ExecutiveCard key={k.label} {...k} />
         ))}
       </div>
+
+      {moduleMeta.ago && (
+        <section className="mt-8">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ccme-muted)]">
+              Conformité juridique AGO
+            </h3>
+            <Link
+              href="/admin/actes-juridiques/ago-conformite"
+              className="text-[11px] font-medium text-[var(--ccme-primary)] hover:underline"
+            >
+              Voir le module →
+            </Link>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+            {[
+              { label: "AGO à préparer", value: moduleMeta.ago.ago_a_preparer },
+              { label: "AGO en retard", value: moduleMeta.ago.ago_en_retard },
+              { label: "Dépôts à effectuer", value: moduleMeta.ago.depots_a_effectuer },
+              { label: "Dépôts en retard", value: moduleMeta.ago.depots_en_retard },
+              { label: "Risques élevés", value: moduleMeta.ago.risques_eleves },
+            ].map((w) => (
+              <div
+                key={w.label}
+                className="rounded-[var(--radius-lg)] border border-[var(--ccme-border)] bg-[var(--ccme-surface-elevated)] p-4 shadow-[var(--shadow-card)]"
+              >
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 text-[var(--ccme-accent)]" strokeWidth={1.5} />
+                  <p className="text-[11px] font-medium text-[var(--ccme-muted)]">{w.label}</p>
+                </div>
+                <p className="mt-2 text-2xl font-bold tabular-nums text-[var(--ccme-primary)]">{w.value}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="mt-10">
         <h3 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ccme-muted)]">

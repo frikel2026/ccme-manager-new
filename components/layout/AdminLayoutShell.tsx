@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { Sidebar } from "@/components/layout/sidebar/sidebar";
 import { SidebarProvider, useSidebarContext } from "@/components/layout/sidebar/sidebar-context";
 import { AdminTopbar } from "@/components/layout/AdminTopbar";
+import { PageTransition } from "@/components/motion/PageTransition";
+import { CopilotProvider } from "@/components/ai/copilot-context";
 
 // Both panels are only visible after explicit user interaction, so we defer
 // their modules (and their framer-motion + mock-data dependencies) until the
@@ -16,6 +18,10 @@ const CommandPalette = dynamic(
 );
 const MobileSidebarDrawer = dynamic(
   () => import("@/components/layout/sidebar/mobile-sidebar").then((m) => ({ default: m.MobileSidebarDrawer })),
+  { ssr: false }
+);
+const CopilotDrawer = dynamic(
+  () => import("@/components/ai/CopilotDrawer").then((m) => ({ default: m.CopilotDrawer })),
   { ssr: false }
 );
 
@@ -45,8 +51,9 @@ export function AdminLayoutShell({ children, staffRole = "super_admin" }: AdminL
   }
 
   return (
+    <CopilotProvider>
     <SidebarProvider role={staffRole}>
-      <div className="flex min-h-screen bg-[var(--ccme-surface)]">
+      <div className="flex min-h-screen bg-[var(--ccme-midnight)]">
         <div className="hidden md:block">
           <Suspense fallback={null}>
             <Sidebar />
@@ -55,12 +62,16 @@ export function AdminLayoutShell({ children, staffRole = "super_admin" }: AdminL
         <MobileDrawerSlot />
         <div className="flex min-w-0 flex-1 flex-col">
           <AdminTopbar />
-          <main className="executive-scroll flex-1 overflow-auto bg-[var(--ccme-surface)]">
-            <div className="mx-auto w-full max-w-[var(--content-max-width)]">{children}</div>
+          <main className="ccme-main-canvas executive-scroll flex-1 overflow-auto">
+            <div className="mx-auto w-full max-w-[var(--content-max-width)]">
+              <PageTransition>{children}</PageTransition>
+            </div>
           </main>
         </div>
       </div>
       <CommandPaletteSlot />
+      <CopilotDrawer />
     </SidebarProvider>
+    </CopilotProvider>
   );
 }
